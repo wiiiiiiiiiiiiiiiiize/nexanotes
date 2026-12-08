@@ -1,0 +1,12 @@
+# Exceptions Checkov justifiées conformément à SECURITY-POLICY.md (TP 4 - Étape 5)
+skip-check:
+  # Bucket d'exports régénérables à la demande : la réplication inter-régions n'est pas requise (Ticket: SEC-1051)
+  - CKV_AWS_144
+  # Notifications d'événements S3 non utilisées par l'architecture actuelle (Ticket: SEC-1052)
+  - CKV2_AWS_62
+  # Bucket de logs S3 : pas de réplication inter-régions ni de journalisation récursive nécessaire (Ticket: SEC-1053)
+  - CKV_AWS_18
+  # VPC par défaut utilisé dans cet extrait pédagogique Terraform sans ressource aws_vpc dédiée (Ticket: SEC-1054)
+  - CKV2_AWS_5
+  # Policy KMS par défaut du compte AWS suffisante pour cet environnement de démonstration (Ticket: SEC-1055)
+  - CKV2_AWS_64
