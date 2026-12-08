@@ -31,3 +31,16 @@ def test_import_yaml(client):
     assert r.status_code == 201
     assert r.get_json() == {"imported": 2}
     assert len(client.get("/notes").get_json()) == 2
+
+
+def test_search_sqli_blocked(client):
+    client.post("/notes", json={"title": "Secret Note"})
+    client.post("/notes", json={"title": "Public Note"})
+    res = client.get("/notes/search", query_string={"q": "x' OR '1'='1"})
+    assert res.status_code == 200
+    assert res.get_json() == []
+
+
+def test_import_invalid_yaml(client):
+    res = client.post("/notes/import", data="title: [unclosed")
+    assert res.status_code == 400
