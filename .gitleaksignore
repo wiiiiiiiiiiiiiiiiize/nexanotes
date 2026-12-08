@@ -1,0 +1,4 @@
+# Clé factice PAPERVAULT_API_KEY révoquée chez le fournisseur (TP 2 - Étape 5)
+# Supprimée du code source (lue via variable d'environnement dans app/config.py), conservée uniquement dans l'historique Git initial.
+# Vérifier le fingerprint exact dans les logs Gitleaks si la règle diffère.
+c5631a6c3d0d860ef0a1fa23f1440653d89b2d72:app/config.py:generic-api-key:8
