@@ -16,7 +16,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/opt/venv/bin:$PATH"
 
-RUN groupadd --gid 10001 nexanotes \
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && /usr/local/bin/python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1" \
+    && groupadd --gid 10001 nexanotes \
     && useradd --uid 10001 --gid 10001 --shell /usr/sbin/nologin --create-home nexanotes
 
 WORKDIR /app
