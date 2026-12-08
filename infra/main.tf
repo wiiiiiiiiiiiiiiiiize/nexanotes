@@ -57,6 +57,23 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "exports_logs" {
   }
 }
 
+resource "aws_s3_bucket_lifecycle_configuration" "exports_logs" {
+  bucket = aws_s3_bucket.exports_logs.id
+
+  rule {
+    id     = "expire-access-logs"
+    status = "Enabled"
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+
+    expiration {
+      days = 365
+    }
+  }
+}
+
 # Bucket des exports de notes
 resource "aws_s3_bucket" "exports" {
   bucket = "nexanotes-exports-demo"
