@@ -19,6 +19,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /usr/local/lib/python3.12/ensurepip \
     && /usr/local/bin/python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1" \
     && groupadd --gid 10001 nexanotes \
     && useradd --uid 10001 --gid 10001 --shell /usr/sbin/nologin --create-home nexanotes
