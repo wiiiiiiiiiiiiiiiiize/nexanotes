@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+tests/
+*.db
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+infra/
+k8s/
+rules/
+RAPPORT.md
+SECURITY-POLICY.md
