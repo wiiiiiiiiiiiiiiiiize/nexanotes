@@ -24,7 +24,7 @@ spec:
       containers:
         - name: nexanotes
           image: nexanotes:1.0.0
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - containerPort: 5000
           env:

@@ -10,3 +10,5 @@ skip-check:
   - CKV2_AWS_5
   # Policy KMS par défaut du compte AWS suffisante pour cet environnement de démonstration (Ticket: SEC-1055)
   - CKV2_AWS_64
+  # Image construite localement sans registre distant : aucun digest sha256 publié (Ticket: SEC-1056)
+  - CKV_K8S_43
