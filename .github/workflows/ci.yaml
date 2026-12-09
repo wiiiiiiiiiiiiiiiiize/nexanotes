@@ -63,7 +63,7 @@ jobs:
 
   image-scan:
     runs-on: ubuntu-latest
-    needs: build-test
+    needs: [build-test, sast, secrets, sca, iac]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker build -t nexanotes:${{ github.sha }} .
@@ -88,7 +88,7 @@ jobs:
 
   dast:
     runs-on: ubuntu-latest
-    needs: image-scan
+    needs: [image-scan, sbom]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
@@ -107,7 +107,7 @@ jobs:
 
   sbom:
     runs-on: ubuntu-latest
-    needs: build-test
+    needs: [build-test, sast, secrets, sca, iac]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
@@ -123,3 +123,19 @@ jobs:
         with:
           name: sbom-cyclonedx
           path: sbom.cdx.json
+
+  publish-ghcr:
+    runs-on: ubuntu-latest
+    needs: [dast]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          IMAGE="ghcr.io/${{ github.repository }}"
+          docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
