@@ -44,3 +44,13 @@ def test_search_sqli_blocked(client):
 def test_import_invalid_yaml(client):
     res = client.post("/notes/import", data="title: [unclosed")
     assert res.status_code == 400
+
+
+def test_security_headers(client):
+    res = client.get("/health")
+    assert res.status_code == 200
+    assert "default-src 'none'" in res.headers["Content-Security-Policy"]
+    assert res.headers["X-Frame-Options"] == "DENY"
+    assert res.headers["X-Content-Type-Options"] == "nosniff"
+    assert res.headers["Referrer-Policy"] == "no-referrer"
+    assert res.headers["Cache-Control"] == "no-store"
