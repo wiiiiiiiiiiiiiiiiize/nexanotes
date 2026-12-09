@@ -25,6 +25,7 @@ RUN apt-get update \
     && useradd --uid 10001 --gid 10001 --shell /usr/sbin/nologin --create-home nexanotes
 
 WORKDIR /app
+RUN chown nexanotes:nexanotes /app
 COPY --from=builder /opt/venv /opt/venv
 COPY --chown=nexanotes:nexanotes app/ ./app/
 COPY --chown=nexanotes:nexanotes wsgi.py .
