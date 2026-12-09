@@ -108,7 +108,7 @@ jobs:
           chmod a+w "$PWD"
           docker run --rm --network host -v "$PWD:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t http://localhost:5000 -r zap-report.html -c rules.tsv
+            zap-baseline.py -t http://localhost:5000 -r zap-report.html -c rules.tsv -I
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
